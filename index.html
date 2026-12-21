@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S-Studio</title>
+  <meta name="description" content="S-Studio – Browser-Werkzeuge für Minecraft Display-Entities und Texturen." />
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/launcher.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand"><span id="nav-logo"></span><span>S-<b>STUDIO</b></span></div>
+    <nav class="row">
+      <a class="btn ghost sm" href="#projects" data-i18n="nav.projects">Projekte</a>
+      <a class="btn ghost sm" href="#packs" data-i18n="nav.packs">Resourcepacks</a>
+      <a class="btn ghost sm" href="#textures" data-i18n="nav.textures">Texturen</a>
+      <button class="btn ghost sm" id="btn-packs" data-i18n="nav.texpacks">Texturpakete</button>
+      <span id="nav-lang"></span>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-text">
+        <div class="eyebrow" data-i18n="hero.eyebrow">Minecraft Java · Display Entities</div>
+        <h1>S-<span>STUDIO</span></h1>
+        <p data-i18n="hero.text">Bau Modelle aus Blöcken, Items und Text direkt im Browser, gestalte eigene Texturen und exportiere alles als fertigen Befehl. Kein Download, keine Anmeldung.</p>
+        <div class="row hero-actions">
+          <a class="btn primary lg" href="studio-3d.html?new=1" id="hero-new" data-i18n="hero.new">Neues 3D-Projekt</a>
+          <a class="btn lg" href="studio-texture.html" data-i18n="hero.paint">Textur malen</a>
+        </div>
+      </div>
+      <div class="hero-art"><canvas id="hero-canvas"></canvas></div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2 data-i18n="sec.tools">Werkzeuge</h2></div>
+      <p class="muted tools-note" data-i18n="note.toolsGerman"></p>
+      <div class="tools" id="tools"></div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <h2 data-i18n="sec.projects">Projekte</h2>
+        <div class="row">
+          <button class="btn sm" id="btn-import" data-i18n="btn.openFile">Datei öffnen</button>
+          <a class="btn sm primary" href="studio-3d.html?new=1&template=empty" data-i18n="btn.emptyProject">Leeres Projekt</a>
+        </div>
+      </div>
+      <div class="cards" id="project-list"></div>
+    </section>
+
+    <section id="packs">
+      <div class="section-head">
+        <h2 data-i18n="sec.packs">Resourcepacks</h2>
+        <a class="btn sm" href="studio-pack.html" data-i18n="btn.openPack">Pack Maker öffnen</a>
+      </div>
+      <div class="cards packs" id="pack-list"></div>
+    </section>
+
+    <section id="textures">
+      <div class="section-head">
+        <h2 data-i18n="sec.textures">Eigene Texturen</h2>
+        <a class="btn sm" href="studio-texture.html" data-i18n="btn.openTexture">Texture Studio öffnen</a>
+      </div>
+      <div class="tex-cards" id="texture-list"></div>
+    </section>
+
+    <footer class="foot">
+      <div class="brand"><span id="foot-logo"></span><span>S-<b>STUDIO</b></span></div>
+      <span class="muted" id="foot-info"></span>
+      <nav class="foot-links">
+        <a href="legal.html#impressum" data-i18n="foot.imprint">Impressum</a>
+        <a href="legal.html#datenschutz" data-i18n="foot.privacy">Datenschutz</a>
+        <a href="legal.html#nutzungsbedingungen" data-i18n="foot.terms">Nutzungsbedingungen</a>
+      </nav>
+      <span class="muted mojang" data-i18n="foot.mojang">Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</span>
+    </footer>
+  </main>
+
+  <script type="module" src="js/launcher/main.js"></script>
+</body>
+</html>

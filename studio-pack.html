@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pack Maker · S-Studio</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/mctext.css" />
+  <link rel="stylesheet" href="css/studio-pack.css" />
+</head>
+<body>
+  <div id="loading" class="loading-screen">
+    <div class="brand" style="font-size:22px"><span id="loading-logo"></span><span>S-<b>STUDIO</b></span></div>
+    <div class="progress"><div id="loading-bar"></div></div>
+    <div id="loading-text" class="muted">Lade Texturen…</div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand home" href="index.html" title="Zur Startseite"><span id="brand-logo"></span><span>S-<b>STUDIO</b></span></a>
+    <div class="sep"></div>
+    <span class="badge accent">Pack Maker</span>
+    <select class="select pack-select" id="pack-select" title="Pack wählen"></select>
+    <button class="btn sm" id="btn-new"><span data-icon="plus"></span>Neues Pack</button>
+    <div class="grow"></div>
+    <button class="btn ghost sm" id="btn-import" title="Vorhandenes Resourcepack (.zip) öffnen"><span data-icon="upload"></span>Zip öffnen</button>
+    <button class="btn ghost sm" id="btn-custom" title="Alle Texturen aus dem Texture Studio ins Pack kopieren"><span data-icon="brush"></span>Eigene Texturen übernehmen</button>
+    <a class="btn ghost sm" href="studio-3d.html" target="_blank" title="3D Studio in neuem Tab – aktive Packs sind dort sichtbar"><span data-icon="cube"></span>3D Studio</a>
+    <button class="btn primary sm" id="btn-export"><span data-icon="download"></span>Als .zip exportieren</button>
+  </header>
+
+  <div class="workspace">
+    <!-- pack settings -->
+    <aside class="side left" id="pack-panel">
+      <section class="block pack-ident">
+        <button class="pack-icon" id="pack-icon" title="Pack-Icon ändern"><canvas id="icon-canvas" width="128" height="128"></canvas><span>Icon ändern</span></button>
+        <div class="col grow">
+          <div class="label">Name</div>
+          <input class="input" id="pack-name" spellcheck="false" />
+          <div class="pack-stats muted" id="pack-stats"></div>
+        </div>
+      </section>
+      <section class="block">
+        <div class="row" style="justify-content:space-between">
+          <div class="label">Beschreibung</div>
+          <div class="codes" id="desc-codes"></div>
+        </div>
+        <textarea class="input mono" id="pack-desc" rows="2" spellcheck="false" placeholder="Erstellt mit S-Studio"></textarea>
+        <div class="mc-packlist">
+          <canvas id="desc-icon" width="64" height="64"></canvas>
+          <div class="mc-lines"><div class="mc-text" id="desc-name"></div><div class="mc-text" id="desc-preview"></div></div>
+        </div>
+        <div class="hint">So sieht das Pack in der Minecraft-Paketliste aus. Farben mit <span class="kbd">§</span> oder <span class="kbd">&amp;</span> + Code.</div>
+      </section>
+      <section class="block">
+        <div class="label">Minecraft-Version</div>
+        <select class="select" id="pack-version"></select>
+        <label class="check"><input type="checkbox" id="pack-wide" checked /> Für alle Versionen ab 1.20.2 als kompatibel markieren</label>
+        <label class="check"><input type="checkbox" id="pack-enabled" /> Im 3D Studio verwenden</label>
+      </section>
+      <section class="block">
+        <div class="row">
+          <button class="btn sm grow" id="btn-dup"><span data-icon="copy"></span>Duplizieren</button>
+          <button class="btn sm danger grow" id="btn-delete"><span data-icon="trash"></span>Pack löschen</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- texture grid -->
+    <main class="center">
+      <div class="grid-head">
+        <div class="seg" id="cat-seg">
+          <button data-cat="block" class="on">Blöcke</button>
+          <button data-cat="item">Items</button>
+        </div>
+        <div class="seg" id="filter-seg">
+          <button data-filter="all" class="on">Alle</button>
+          <button data-filter="changed">Im Pack</button>
+          <button data-filter="vanilla">Vanilla</button>
+        </div>
+        <div class="search"><span data-icon="search"></span><input class="input" id="search" placeholder="Suchen… (/)" spellcheck="false" /></div>
+        <div class="grow"></div>
+        <span class="muted count" id="count"></span>
+        <button class="btn sm ghost" id="btn-select-all" title="Alle sichtbaren auswählen (Strg+A)">Alle wählen</button>
+        <button class="btn sm ghost" id="btn-select-none" title="Auswahl aufheben (Esc)">Keine</button>
+      </div>
+      <div class="grid-wrap" id="grid-wrap">
+        <div class="tex-grid" id="grid"></div>
+      </div>
+      <div class="grid-foot muted">Klick = auswählen · Strg/Umschalt = mehrere · Doppelklick = im Texture Studio malen · PNG-Dateien hierher ziehen ersetzt gleichnamige Texturen</div>
+    </main>
+
+    <!-- selection + effects -->
+    <aside class="side right">
+      <section class="block" id="sel-panel"></section>
+      <section class="block fx" id="fx-panel">
+        <div class="row" style="justify-content:space-between">
+          <div class="label">Effekte</div>
+          <button class="btn sm ghost" id="fx-reset">Zurücksetzen</button>
+        </div>
+        <div class="presets" id="fx-presets"></div>
+        <div class="fx-sliders" id="fx-sliders"></div>
+        <div class="fx-preview" id="fx-preview"></div>
+        <button class="btn primary" id="fx-apply" disabled>Auf Auswahl anwenden</button>
+      </section>
+    </aside>
+  </div>
+
+  <div class="empty-state hidden" id="empty">
+    <div class="empty-card">
+      <div class="big-ico" data-icon="package"></div>
+      <h1>Dein eigenes Resourcepack</h1>
+      <p>Starte ein neues Pack, ändere einzelne Texturen oder färbe hunderte auf einmal um – und exportiere alles als fertige .zip für Minecraft.</p>
+      <div class="row" style="justify-content:center;gap:10px">
+        <button class="btn primary lg" id="empty-new">Neues Pack erstellen</button>
+        <button class="btn lg" id="empty-import">Vorhandenes .zip öffnen</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/pack/main.js"></script>
+</body>
+</html>

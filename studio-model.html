@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Model Studio · S-Studio</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/studio-model.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loading" class="loading-screen">
+    <div class="brand" style="font-size:22px"><span id="loading-logo"></span><span>S-<b>STUDIO</b></span></div>
+    <div class="progress"><div id="loading-bar"></div></div>
+    <div id="loading-text" class="muted">Lade Texturen…</div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand home" href="index.html" title="Zur Startseite"><span id="brand-logo"></span><span>S-<b>STUDIO</b></span></a>
+    <div class="sep"></div>
+    <span class="badge accent">Model Studio</span>
+    <input class="input name-input" id="model-name" spellcheck="false" title="Name des Modells" />
+    <div class="seg" id="kind-seg" title="Block- oder Item-Modell">
+      <button data-kind="block">Block</button>
+      <button data-kind="item">Item</button>
+    </div>
+    <div class="sep"></div>
+    <button class="btn icon sm ghost" id="btn-undo" title="Rückgängig (Strg+Z)" data-icon="undo"></button>
+    <button class="btn icon sm ghost" id="btn-redo" title="Wiederholen (Strg+Y)" data-icon="redo"></button>
+    <div class="grow"></div>
+    <button class="btn ghost sm" id="btn-models"><span data-icon="folder"></span>Meine Modelle</button>
+    <button class="btn ghost sm" id="btn-new"><span data-icon="plus"></span>Neu</button>
+    <button class="btn ghost sm" id="btn-import" title="Minecraft-Modell (.json) öffnen"><span data-icon="upload"></span>JSON öffnen</button>
+    <button class="btn ghost sm" id="btn-json" title="Modell-JSON herunterladen"><span data-icon="download"></span>JSON</button>
+    <button class="btn ghost sm" id="btn-zip" title="Als eigenständiges Resourcepack herunterladen"><span data-icon="download"></span>.zip</button>
+    <button class="btn primary sm" id="btn-pack"><span data-icon="package"></span>Ins Pack</button>
+  </header>
+
+  <div class="workspace">
+    <aside class="side left">
+      <section class="panel-sec grow-sec">
+        <div class="sec-head">
+          <span>Elemente <span class="badge" id="el-count">0</span></span>
+          <button class="btn sm" id="btn-add" title="Würfel hinzufügen (N)"><span data-icon="plus"></span>Würfel</button>
+        </div>
+        <div class="el-list" id="el-list"></div>
+      </section>
+      <section class="panel-sec">
+        <div class="sec-head">
+          <span>Texturen</span>
+          <button class="btn sm ghost" id="btn-add-tex" title="Texturvariable hinzufügen"><span data-icon="plus"></span></button>
+        </div>
+        <div class="tex-list" id="tex-list"></div>
+      </section>
+    </aside>
+
+    <main class="viewport" id="viewport">
+      <div class="vp-toolbar">
+        <div class="seg" id="mode-seg">
+          <button data-mode="translate" class="on" title="Verschieben (W)">Verschieben</button>
+          <button data-mode="scale" title="Größe ändern (R)">Größe</button>
+        </div>
+        <select class="select snap" id="snap" title="Raster beim Ziehen">
+          <option value="1">1 px</option>
+          <option value="0.5">½ px</option>
+          <option value="0.25">¼ px</option>
+          <option value="0">frei</option>
+        </select>
+        <button class="btn sm" id="btn-grid">Raster</button>
+        <button class="btn sm" id="btn-reset-cam" title="Kamera zurücksetzen">Kamera</button>
+      </div>
+      <canvas id="gizmo" width="110" height="110"></canvas>
+      <div class="vp-status mono" id="status"></div>
+      <div class="vp-display hidden" id="display-badge"></div>
+    </main>
+
+    <aside class="side right">
+      <div class="tabs" id="tabs">
+        <button data-tab="element" class="on">Element</button>
+        <button data-tab="display">Anzeige</button>
+        <button data-tab="target">Ziel &amp; Export</button>
+      </div>
+      <div class="tab-body" id="tab-element"></div>
+      <div class="tab-body hidden" id="tab-display"></div>
+      <div class="tab-body hidden" id="tab-target"></div>
+    </aside>
+  </div>
+
+  <script type="module" src="js/model/main.js"></script>
+</body>
+</html>

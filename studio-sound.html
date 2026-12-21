@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sound Maker · S-Studio</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/studio-common.css" />
+  <link rel="stylesheet" href="css/studio-sound.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand home" href="index.html" title="Zur Startseite"><span id="brand-logo"></span><span>S-<b>STUDIO</b></span></a>
+    <div class="sep"></div>
+    <span class="badge accent">Sound Maker</span>
+    <input class="input name-input" id="name" spellcheck="false" title="Name des Sounds" />
+    <div class="grow"></div>
+    <button class="btn ghost sm" id="btn-library" title="Meine Sounds"><span data-icon="folder"></span>Meine Sounds</button>
+    <button class="btn ghost sm" id="btn-new" title="Neuer Sound"><span data-icon="plus"></span>Neu</button>
+    <button class="btn ghost sm" id="btn-import" title="Eigene Audiodatei (mp3, wav, ogg …) laden"><span data-icon="upload"></span>Datei laden</button>
+    <button class="btn ghost sm" id="btn-wav" title="Als WAV herunterladen"><span data-icon="download"></span>WAV</button>
+    <button class="btn ghost sm" id="btn-ogg" title="Als OGG herunterladen (Minecraft-Format)"><span data-icon="download"></span>OGG</button>
+    <button class="btn primary sm" id="btn-pack"><span data-icon="package"></span>Ins Pack</button>
+  </header>
+
+  <div class="workspace">
+    <aside class="side left">
+      <section class="block">
+        <div class="label">Erzeugen</div>
+        <div class="gen-grid" id="generators"></div>
+        <button class="btn" id="btn-mutate" title="Kleine zufällige Änderung (M)"><span data-icon="sparkles"></span>Variieren</button>
+      </section>
+      <section class="block">
+        <div class="label">Verlauf</div>
+        <div class="history" id="history"></div>
+      </section>
+    </aside>
+
+    <main class="center">
+      <div class="wave-card">
+        <button class="play-btn" id="btn-play" title="Abspielen (Leertaste)"><span data-icon="play"></span></button>
+        <canvas id="wave"></canvas>
+        <div class="wave-info mono" id="info"></div>
+      </div>
+      <div class="params" id="params"></div>
+    </main>
+
+    <aside class="side right" id="mc-panel"></aside>
+  </div>
+
+  <script type="module" src="js/sound/main.js"></script>
+</body>
+</html>

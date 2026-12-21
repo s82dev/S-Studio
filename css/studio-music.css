@@ -1,0 +1,26 @@
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 290px; min-height: 0; }
+.main { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px; padding: 10px; min-height: 0; min-width: 0; background: #121317; }
+.transport { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.transport .sep { width: 1px; height: 20px; background: var(--border); }
+.transport .select { width: auto; }
+#length { width: 76px; }
+#btn-loop.on { color: var(--accent-2); border-color: var(--accent-line); background: var(--accent-dim); }
+.instruments { display: flex; flex-wrap: wrap; gap: 4px; }
+.instruments button {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--panel); color: var(--muted); font-size: 12px;
+}
+.instruments button i { width: 10px; height: 10px; border-radius: 3px; }
+.instruments button kbd { font: 9px var(--mono); color: var(--faint); }
+.instruments button.on { color: var(--text); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.instruments button .cnt { font: 10px var(--mono); color: var(--faint); }
+
+.roll { display: grid; grid-template-columns: 54px minmax(0, 1fr); min-height: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #0f1013; }
+#keys { width: 54px; display: block; cursor: pointer; }
+.roll-scroll { overflow: auto; min-width: 0; }
+#grid { display: block; cursor: crosshair; }
+.roll-help { font-size: 11.5px; }
+.inst-count { display: grid; grid-template-columns: 12px 1fr auto; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.inst-count i { width: 10px; height: 10px; border-radius: 3px; }
+
+@media (max-width: 1100px) { .workspace { grid-template-columns: minmax(0, 1fr) 240px; } }

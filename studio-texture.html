@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Texture Studio · S-Studio</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/studio-texture.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loading" class="loading-screen">
+    <div class="brand" style="font-size:22px"><span id="loading-logo"></span><span>S-<b>STUDIO</b></span></div>
+    <div class="progress"><div id="loading-bar"></div></div>
+    <div id="loading-text" class="muted">Lade Texturen…</div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand home" href="index.html" title="Zur Startseite"><span id="brand-logo"></span><span>S-<b>STUDIO</b></span></a>
+    <div class="sep"></div>
+    <div class="tex-title">
+      <span class="badge accent" id="tex-kind">block</span>
+      <span id="tex-name" class="mono">–</span>
+      <span id="tex-dirty" class="dirty hidden" title="Ungespeicherte Änderungen">●</span>
+    </div>
+    <div class="row">
+      <button class="btn ghost sm" id="btn-open">Textur öffnen</button>
+      <button class="btn ghost sm" id="btn-new">Neu</button>
+      <button class="btn ghost sm" id="btn-import" title="PNG importieren">PNG laden</button>
+      <button class="btn ghost sm" id="btn-png" title="Als PNG herunterladen">PNG speichern</button>
+    </div>
+    <div class="sep"></div>
+    <button class="btn icon sm ghost" id="btn-undo" title="Rückgängig (Strg+Z)"></button>
+    <button class="btn icon sm ghost" id="btn-redo" title="Wiederholen (Strg+Y)"></button>
+    <div class="grow"></div>
+    <a class="btn sm" href="studio-3d.html" target="_blank" id="btn-3d" title="3D Studio in neuem Tab – Änderungen erscheinen dort live"><span id="ico-3d"></span>3D Studio</a>
+    <button class="btn sm" id="btn-pack"><span id="ico-pack"></span>Resourcepack</button>
+    <button class="btn primary sm" id="btn-save" title="Als eigene Textur speichern (Strg+S)"><span id="ico-save"></span>Speichern</button>
+  </header>
+
+  <div class="workspace">
+    <aside class="tools" id="tools"></aside>
+
+    <main class="canvas-wrap" id="canvas-wrap">
+      <canvas id="paint"></canvas>
+      <div class="canvas-hud">
+        <span id="hud-pos" class="mono">–</span>
+        <span id="hud-size" class="mono"></span>
+        <div class="grow"></div>
+        <button class="btn sm ghost icon" id="zoom-out" title="Verkleinern (-)"></button>
+        <span id="hud-zoom" class="mono">100%</span>
+        <button class="btn sm ghost icon" id="zoom-in" title="Vergrößern (+)"></button>
+        <button class="btn sm ghost" id="zoom-fit" title="Einpassen (0)">Einpassen</button>
+      </div>
+    </main>
+
+    <aside class="side">
+      <section class="block">
+        <div class="label">Farbe</div>
+        <div class="color-main">
+          <div class="swatch-big" id="swatch"><div id="swatch-fill"></div></div>
+          <div class="col grow">
+            <div class="row"><input type="color" id="color" /><input id="hex" class="input mono" maxlength="9" spellcheck="false" /></div>
+            <div class="row alpha-row"><span class="muted">Alpha</span><input type="range" id="alpha" min="0" max="255" value="255" class="grow" /><span id="alpha-val" class="mono">255</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="block">
+        <div class="label">In dieser Textur</div>
+        <div class="palette" id="pal-texture"></div>
+      </section>
+      <section class="block">
+        <div class="label">Zuletzt benutzt</div>
+        <div class="palette" id="pal-recent"></div>
+      </section>
+      <section class="block">
+        <div class="label">Farbstoffe</div>
+        <div class="palette" id="pal-dyes"></div>
+      </section>
+      <section class="block preview">
+        <div class="row" style="justify-content:space-between">
+          <div class="label">Vorschau</div>
+          <div class="seg" id="preview-seg">
+            <button data-shape="cube" class="on">Block</button>
+            <button data-shape="tile">Fläche</button>
+            <button data-shape="item">Item</button>
+          </div>
+        </div>
+        <canvas id="preview"></canvas>
+      </section>
+      <section class="block">
+        <div class="row">
+          <button class="btn sm grow" id="btn-reset" title="Original-Textur wiederherstellen">Original laden</button>
+          <button class="btn sm danger" id="btn-delete" title="Eigene Version löschen">Eigene löschen</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="js/texture/main.js"></script>
+</body>
+</html>

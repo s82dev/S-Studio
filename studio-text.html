@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Text Studio · S-Studio</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/mctext.css" />
+  <link rel="stylesheet" href="css/studio-text.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand home" href="index.html" title="Zur Startseite"><span id="brand-logo"></span><span>S-<b>STUDIO</b></span></a>
+    <div class="sep"></div>
+    <span class="badge accent">Text Studio</span>
+    <span class="muted sub">Farbige Chat-Nachrichten, Titel &amp; Actionbar</span>
+    <div class="grow"></div>
+    <div class="templates" id="templates"></div>
+    <button class="btn ghost sm" id="btn-paste" title="Text mit §-Farbcodes einfügen"><span data-icon="upload"></span>§-Text einfügen</button>
+    <button class="btn ghost sm danger" id="btn-clear"><span data-icon="trash"></span>Leeren</button>
+  </header>
+
+  <div class="workspace">
+    <main class="main">
+      <section class="panel editor">
+        <div class="panel-head">
+          <span>Textteile <span class="muted" style="font-weight:400">– jeder Teil kann eigene Farbe, Format, Klick und Hover haben</span></span>
+          <button class="btn sm primary" id="btn-add"><span data-icon="plus"></span>Teil</button>
+        </div>
+        <div class="chips" id="chips"></div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="panel-head">
+          <span>Vorschau</span>
+          <div class="seg" id="mode-seg">
+            <button data-mode="chat" class="on">Chat</button>
+            <button data-mode="title">Titel</button>
+            <button data-mode="actionbar">Actionbar</button>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div class="chat"><div class="chat-line"><span class="mc-text" id="pv-chat"></span></div></div>
+          <div class="title-view"><div class="mc-text big" id="pv-title"></div><div class="mc-text" id="pv-subtitle"></div></div>
+          <div class="actionbar"><div class="mc-text" id="pv-actionbar"></div><div class="hotbar"></div></div>
+          <div class="hover-tip hidden" id="hover-tip"><div class="mc-text small"></div></div>
+        </div>
+      </section>
+
+      <section class="panel output">
+        <div class="panel-head">
+          <div class="row out-opts">
+            <select class="select" id="out-target">
+              <option value="tellraw">/tellraw (Chat)</option>
+              <option value="title">/title – Titel</option>
+              <option value="subtitle">/title – Untertitel</option>
+              <option value="actionbar">/title – Actionbar</option>
+              <option value="component">Nur Text-Komponente</option>
+              <option value="section">§-Code (MOTD, Schild, Pack)</option>
+            </select>
+            <input class="input mono" id="out-selector" value="@a" title="Ziel-Spieler" spellcheck="false" />
+            <select class="select" id="out-version">
+              <option value="new">Java 1.21.5+ / 26.x (SNBT)</option>
+              <option value="old">Java 1.20 – 1.21.4 (JSON)</option>
+            </select>
+          </div>
+          <div class="row">
+            <span class="muted mono" id="out-count"></span>
+            <button class="btn sm primary" id="btn-copy"><span data-icon="copy"></span>Kopieren</button>
+          </div>
+        </div>
+        <textarea class="cmd mono" id="out" readonly spellcheck="false"></textarea>
+        <div class="out-note muted" id="out-note"></div>
+      </section>
+    </main>
+
+    <aside class="side" id="props"></aside>
+  </div>
+
+  <script type="module" src="js/text/main.js"></script>
+</body>
+</html>

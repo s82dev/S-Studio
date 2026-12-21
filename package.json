@@ -1,0 +1,12 @@
+{
+  "name": "s-studio",
+  "version": "0.1.0",
+  "description": "S-Studio – browser toolkit for Minecraft display entities and textures",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node tools/serve.js",
+    "build:assets": "python tools/build_assets.py",
+    "check:blocks": "node tools/check_blocks.js"
+  }
+}

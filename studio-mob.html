@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mob Maker · S-Studio</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/studio-common.css" />
+  <link rel="stylesheet" href="css/studio-mob.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loading" class="loading-screen">
+    <div class="brand" style="font-size:22px"><span id="loading-logo"></span><span>S-<b>STUDIO</b></span></div>
+    <div class="progress"><div id="loading-bar"></div></div>
+    <div id="loading-text" class="muted">Lade Texturen…</div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand home" href="index.html" title="Zur Startseite"><span id="brand-logo"></span><span>S-<b>STUDIO</b></span></a>
+    <div class="sep"></div>
+    <span class="badge accent">Mob Maker</span>
+    <input class="input name-input" id="name" spellcheck="false" title="Name des Mobs" />
+    <div class="sep"></div>
+    <button class="btn icon sm ghost" id="btn-undo" title="Rückgängig (Strg+Z)" data-icon="undo"></button>
+    <button class="btn icon sm ghost" id="btn-redo" title="Wiederholen (Strg+Y)" data-icon="redo"></button>
+    <div class="sep"></div>
+    <div class="seg" id="mode-seg">
+      <button data-mode="model" class="on" title="Teile bauen">Modell</button>
+      <button data-mode="anim" title="Keyframes setzen">Animation</button>
+    </div>
+    <div class="seg" id="tool-seg">
+      <button data-tool="translate" class="on" title="Verschieben (W)" data-icon="move"></button>
+      <button data-tool="rotate" title="Drehen (E)" data-icon="rotate"></button>
+    </div>
+    <div class="grow"></div>
+    <button class="btn ghost sm" id="btn-library" title="Bibliothek öffnen"><span data-icon="folder"></span>Meine Mobs</button>
+    <button class="btn ghost sm" id="btn-new" title="Neu"><span data-icon="plus"></span>Neu</button>
+    <button class="btn primary sm" id="btn-dp"><span data-icon="download"></span>Datapack</button>
+  </header>
+
+  <div class="workspace">
+    <aside class="side left">
+      <section class="block">
+        <div class="label-row"><span class="label">Teile</span>
+          <span>
+            <button class="btn icon sm ghost" id="btn-add-block" title="Block-Teil hinzufügen" data-icon="cube"></button>
+            <button class="btn icon sm ghost" id="btn-add-item" title="Item-Teil hinzufügen" data-icon="item"></button>
+          </span>
+        </div>
+        <div class="parts" id="parts"></div>
+      </section>
+    </aside>
+
+    <main class="center">
+      <div class="viewport" id="viewport">
+        <canvas id="gizmo" class="axis-gizmo" width="96" height="96"></canvas>
+        <div class="vp-hint muted" id="vp-hint"></div>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="tl-head">
+          <select class="select" id="anim-select" title="Animation"></select>
+          <button class="btn icon sm ghost" id="btn-anim-add" title="Neue Animation" data-icon="plus"></button>
+          <button class="btn icon sm ghost" id="btn-anim-rename" title="Umbenennen" data-icon="edit"></button>
+          <button class="btn icon sm ghost danger" id="btn-anim-del" title="Animation löschen" data-icon="trash"></button>
+          <div class="sep"></div>
+          <button class="btn sm" id="btn-play"><span data-icon="play"></span>Abspielen</button>
+          <label class="muted">Länge</label><input class="input mono" id="anim-len" type="number" min="1" max="2000" title="Ticks (20 = 1 s)" />
+          <label class="check"><input type="checkbox" id="anim-loop" />Schleife</label>
+          <div class="grow"></div>
+          <span class="mono muted" id="time-label"></span>
+          <button class="btn sm" id="btn-key" title="Keyframe für das gewählte Teil setzen (K)"><span data-icon="plus"></span>Keyframe</button>
+        </div>
+        <div class="tl-body" id="tl-body"><canvas id="tl"></canvas></div>
+      </div>
+    </main>
+
+    <aside class="side right" id="inspector"></aside>
+  </div>
+
+  <script type="module" src="js/mob/main.js"></script>
+</body>
+</html>

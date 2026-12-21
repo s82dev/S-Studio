@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Effekt Maker · S-Studio</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/studio-common.css" />
+  <link rel="stylesheet" href="css/studio-effect.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand home" href="index.html" title="Zur Startseite"><span id="brand-logo"></span><span>S-<b>STUDIO</b></span></a>
+    <div class="sep"></div>
+    <span class="badge accent">Effekt Maker</span>
+    <input class="input name-input" id="name" spellcheck="false" title="Name des Effekts" />
+    <div class="sep"></div>
+    <button class="btn icon sm ghost" id="btn-undo" title="Rückgängig (Strg+Z)" data-icon="undo"></button>
+    <button class="btn icon sm ghost" id="btn-redo" title="Wiederholen (Strg+Y)" data-icon="redo"></button>
+    <div class="grow"></div>
+    <button class="btn ghost sm" id="btn-library" title="Bibliothek öffnen"><span data-icon="folder"></span>Meine Effekte</button>
+    <button class="btn ghost sm" id="btn-new" title="Neu"><span data-icon="plus"></span>Neu</button>
+    <button class="btn primary sm" id="btn-dp"><span data-icon="download"></span>Datapack</button>
+  </header>
+
+  <div class="workspace">
+    <aside class="side left">
+      <section class="block">
+        <div class="label">Vorlagen</div>
+        <div class="chips" id="presets"></div>
+      </section>
+      <section class="block">
+        <div class="label-row"><span class="label">Ebenen</span><button class="btn icon sm ghost" id="btn-add" title="Ebene hinzufügen" data-icon="plus"></button></div>
+        <div class="layers" id="layers"></div>
+      </section>
+    </aside>
+
+    <main class="viewport" id="viewport">
+      <canvas id="gizmo" class="axis-gizmo" width="96" height="96"></canvas>
+      <div class="vp-stats mono" id="stats"></div>
+      <div class="timeline">
+        <button class="btn icon sm" id="btn-play" title="Abspielen/Pause (Leertaste)" data-icon="play"></button>
+        <input type="range" id="tick" min="0" value="0" />
+        <span class="mono" id="tick-label"></span>
+        <label class="check"><input type="checkbox" id="loop" checked />Schleife</label>
+        <label class="check"><input type="checkbox" id="player" checked />Spieler</label>
+      </div>
+    </main>
+
+    <aside class="side right" id="inspector"></aside>
+  </div>
+
+  <script type="module" src="js/effect/main.js"></script>
+</body>
+</html>

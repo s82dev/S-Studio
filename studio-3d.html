@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Studio · S-Studio</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/studio-3d.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loading" class="loading-screen">
+    <div class="brand" style="font-size:22px"><span id="loading-logo"></span><span>S-<b>STUDIO</b></span></div>
+    <div class="progress"><div id="loading-bar"></div></div>
+    <div id="loading-text" class="muted">Lade Texturen…</div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand home" href="index.html" title="Zur Startseite"><span id="brand-logo"></span><span>S-<b>STUDIO</b></span></a>
+    <div class="sep"></div>
+    <input id="project-name" class="project-name" spellcheck="false" />
+    <span id="save-state" class="save-state muted"></span>
+    <div class="row">
+      <button class="btn ghost sm" id="btn-new" title="Neues Projekt">Neu</button>
+      <button class="btn ghost sm" id="btn-open" title="Projekt-Datei öffnen (.json)">Öffnen</button>
+      <button class="btn ghost sm" id="btn-download" title="Projekt als Datei speichern (Strg+S)">Speichern</button>
+    </div>
+    <div class="sep"></div>
+    <button class="btn icon sm ghost" id="btn-undo" title="Rückgängig (Strg+Z)"></button>
+    <button class="btn icon sm ghost" id="btn-redo" title="Wiederholen (Strg+Y)"></button>
+    <div class="grow"></div>
+    <div class="seg" id="tool-seg">
+      <button data-mode="select" title="Auswählen (Q)"></button>
+      <button data-mode="translate" title="Verschieben (W)"></button>
+      <button data-mode="rotate" title="Drehen (E)"></button>
+      <button data-mode="scale" title="Skalieren (R)"></button>
+    </div>
+    <button class="btn sm" id="btn-space" title="Lokal / Welt (X)"></button>
+    <label class="snap" title="Raster-Einrasten">
+      <span id="snap-icon"></span>
+      <select id="snap-step" class="select">
+        <option value="0">Aus</option>
+        <option value="0.0625" selected>1/16</option>
+        <option value="0.125">1/8</option>
+        <option value="0.25">1/4</option>
+        <option value="0.5">1/2</option>
+        <option value="1">1</option>
+      </select>
+    </label>
+    <div class="grow"></div>
+    <button class="btn sm" id="btn-packs"><span id="packs-icon"></span>Texturpakete</button>
+    <button class="btn primary sm" id="btn-export"><span id="export-icon"></span>Exportieren</button>
+  </header>
+
+  <div class="workspace">
+    <aside class="side left">
+      <div class="panel-head">
+        <span>Elemente</span>
+        <span id="count" class="badge">0</span>
+      </div>
+      <div class="add-row">
+        <button class="btn sm" data-add="block" title="Block hinzufügen (B)"><span data-icon="cube"></span>Block</button>
+        <button class="btn sm" data-add="item" title="Item hinzufügen (I)"><span data-icon="item"></span>Item</button>
+        <button class="btn sm" data-add="text" title="Text hinzufügen (T)"><span data-icon="text"></span>Text</button>
+        <button class="btn sm icon" data-add="group" title="Leere Gruppe"><span data-icon="folder"></span></button>
+      </div>
+      <div id="outliner" class="outliner"></div>
+      <div class="outliner-foot">
+        <button class="btn sm ghost" id="btn-group" title="Gruppieren (Strg+G)"><span data-icon="group"></span>Gruppieren</button>
+        <button class="btn sm ghost" id="btn-dup" title="Duplizieren (Strg+D)"><span data-icon="copy"></span></button>
+        <button class="btn sm ghost danger" id="btn-del" title="Löschen (Entf)"><span data-icon="trash"></span></button>
+      </div>
+    </aside>
+
+    <main class="viewport-wrap">
+      <div id="viewport"></div>
+      <div class="vp-toolbar">
+        <button class="btn sm" data-view="grid" title="Bodenraster (G)">Raster</button>
+        <button class="btn sm" data-view="pixel" title="1/16-Pixelraster">Pixel</button>
+        <button class="btn sm" data-view="origin" title="Ursprungsblock">Ursprung</button>
+        <button class="btn sm" data-view="axes" title="Achsen">Achsen</button>
+        <button class="btn sm" data-view="compass" title="Himmelsrichtungen">N/S</button>
+        <button class="btn sm icon" id="btn-focus" title="Fokus auf Auswahl (F)"><span data-icon="focus"></span></button>
+      </div>
+      <canvas id="axis-gizmo" width="110" height="110" title="Achse anklicken: Kamera ausrichten"></canvas>
+      <div class="vp-stats mono" id="vp-stats"></div>
+      <div class="vp-hint muted">Linke Maus: drehen · Rechte/Mittlere: verschieben · Mausrad: zoomen · Shift+Klick: Mehrfachauswahl · Alt+Klick: Element in Gruppe</div>
+    </main>
+
+    <aside class="side right">
+      <div id="inspector" class="inspector"></div>
+    </aside>
+  </div>
+
+  <section class="dock" id="dock">
+    <div class="dock-head">
+      <button class="btn ghost sm" id="dock-toggle"><span data-icon="chevron"></span></button>
+      <div class="tabs" id="dock-tabs"></div>
+      <div class="grow"></div>
+      <div class="seg" id="dock-mode">
+        <button data-mode="add" class="on" title="Klick fügt neues Element hinzu">Hinzufügen</button>
+        <button data-mode="replace" title="Klick ersetzt die Auswahl">Ersetzen</button>
+      </div>
+      <div class="search"><span data-icon="search"></span><input id="dock-search" class="input" placeholder="Suchen…  (/)" /></div>
+    </div>
+    <div class="dock-body" id="dock-grid"></div>
+  </section>
+
+  <script type="module" src="js/studio3d/main.js"></script>
+</body>
+</html>

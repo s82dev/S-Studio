@@ -1,0 +1,16 @@
+/* Minecraft-like text rendering (preview only – the real font is not bundled). */
+.mc-text {
+  font: 16px/1.25 "Minecraftia", "Press Start 2P", "Consolas", monospace;
+  letter-spacing: .02em; white-space: pre-wrap; word-break: break-word; color: #fff;
+}
+.mc-seg { text-shadow: 2px 2px 0 var(--shadow, #3f3f3f); }
+.mc-text.small { font-size: 13px; }
+.mc-text.small .mc-seg { text-shadow: 1.5px 1.5px 0 var(--shadow, #3f3f3f); }
+
+.codes { display: flex; gap: 2px; flex-wrap: wrap; }
+.codes button {
+  width: 16px; height: 16px; padding: 0; border-radius: 3px; border: 1px solid rgba(0, 0, 0, .5); cursor: pointer;
+  font: 700 9px var(--mono); color: #fff; text-shadow: 0 0 2px #000; line-height: 14px;
+}
+.codes button.fmt { background: var(--card); color: var(--muted); text-shadow: none; }
+.codes button:hover { transform: scale(1.2); }

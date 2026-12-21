@@ -1,0 +1,74 @@
+/* Item Maker */
+.workspace { display: grid; grid-template-columns: 230px 52px minmax(0, 1fr) 330px; min-height: 0; }
+
+/* tool rail (same look as the Texture Studio) */
+.tools { background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; }
+.tools .tool { width: 36px; height: 36px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+.tools .tool:hover { background: var(--hover); color: var(--text); }
+.tools .tool.on { background: var(--accent-dim); border-color: var(--accent-line); color: var(--accent-2); }
+.tools .tool svg { width: 18px; height: 18px; }
+.tools .tool kbd { position: absolute; right: 2px; bottom: 1px; font: 8px var(--mono); color: var(--faint); }
+.tools hr { width: 26px; border: 0; border-top: 1px solid var(--border); margin: 4px 0; }
+
+.center { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
+.canvas-wrap { position: relative; overflow: hidden; background: #121317; cursor: crosshair; min-height: 0; }
+.canvas-wrap.panning { cursor: grabbing; }
+#paint { position: absolute; inset: 0; width: 100%; height: 100%; }
+.canvas-hud { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--muted); pointer-events: none; }
+.canvas-hud > * { pointer-events: auto; }
+.canvas-hud .btn { background: rgba(26, 28, 33, .85); }
+#hud-pos { background: rgba(26, 28, 33, .85); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; }
+
+/* colors */
+.color-main { display: flex; gap: 8px; align-items: center; }
+.color-main input[type=color] { width: 34px; height: 28px; flex: none; }
+.color-main .input { min-width: 0; height: 28px; }
+.swatch-big { width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--border-strong); flex: none; overflow: hidden; background: repeating-conic-gradient(#3a3d45 0 25%, #2a2c33 0 50%) 0 0 / 10px 10px; }
+#swatch-fill { width: 100%; height: 100%; }
+.label.sub { margin-top: 4px; }
+.palette { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.palette button { aspect-ratio: 1; border-radius: 4px; border: 1px solid rgba(0, 0, 0, .4); cursor: pointer; padding: 0; background-image: repeating-conic-gradient(#3a3d45 0 25%, #2a2c33 0 50%); background-size: 8px 8px; position: relative; overflow: hidden; }
+.palette button i { position: absolute; inset: 0; }
+.palette button:hover { transform: scale(1.15); z-index: 1; box-shadow: 0 0 0 1px var(--text); }
+.palette .none { grid-column: 1 / -1; color: var(--faint); font-size: 11.5px; }
+.seg button { padding: 0 8px; }
+
+/* preview strip */
+.preview-strip { display: flex; gap: 18px; align-items: flex-start; padding: 14px 16px; background: var(--panel); border-top: 1px solid var(--border); min-height: 0; overflow: auto; }
+.slots { display: flex; gap: 12px; align-items: center; flex: none; }
+.slot { position: relative; width: 40px; height: 40px; background: #8b8b8b; border: 2px solid; border-color: #373737 #fff #fff #373737; display: flex; align-items: center; justify-content: center; image-rendering: pixelated; }
+.slot.big { width: 76px; height: 76px; }
+.slot canvas, .held canvas { image-rendering: pixelated; }
+.slot .count { position: absolute; right: 1px; bottom: -1px; color: #fff; font-size: 13px; font-weight: 700; text-shadow: 2px 2px 0 #3f3f3f; }
+.held { width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: radial-gradient(circle at 50% 40%, #2b3a4a, #15171b); }
+.held canvas { transform: rotate(-10deg); }
+.held.handheld canvas { transform: rotate(0deg) scaleX(-1); }
+
+.mc-tooltip {
+  min-width: 200px; max-width: 420px; padding: 6px 8px 7px; background: rgba(16, 0, 16, .94);
+  border: 2px solid #25005b; outline: 2px solid rgba(16, 0, 16, .94); border-radius: 2px;
+  font: 14px/1.4 "Minecraftia", "Press Start 2P", "Consolas", monospace; color: #fff; user-select: text;
+}
+.mc-tooltip { flex: none; max-width: none; }
+.mc-tooltip .tt-line { min-height: 1.35em; white-space: pre; }
+.mc-tooltip .tt-line:first-child { margin-bottom: 3px; }
+.mc-tooltip .tt-gap { height: .7em; }
+.mc-tooltip .tt-id { color: #555; font-size: 13px; margin-top: 3px; }
+
+/* properties */
+.side.right textarea { resize: vertical; min-height: 54px; padding: 6px 8px; font: 12px/1.4 var(--mono); }
+.side.right .lib-grid { grid-template-columns: 100px minmax(0, 1fr); }
+.ench-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 30px; gap: 6px; align-items: center; }
+.ench-row .input { height: 30px; }
+
+/* vanilla picker */
+.tex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; max-height: 56vh; overflow: auto; padding-right: 4px; margin-top: 10px; }
+.tex-grid .t { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 10.5px; color: var(--muted); min-width: 0; }
+.tex-grid .t:hover { border-color: var(--accent-line); color: var(--text); }
+.tex-grid img { width: 40px; height: 40px; image-rendering: pixelated; object-fit: cover; object-position: top; }
+.tex-grid span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 1250px) {
+  .workspace { grid-template-columns: 190px 52px minmax(0, 1fr) 300px; }
+  .held { display: none; }
+}
