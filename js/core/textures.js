@@ -39,6 +39,16 @@ function loadImage(src) {
   });
 }
 
+/** loadImage with retries – static hosts such as GitHub Pages answer bursts with 503. */
+async function loadImageRetry(src, tries = 4) {
+  for (let i = 0; ; i++) {
+    try { return await loadImage(src); } catch (err) {
+      if (i >= tries - 1) throw err;
+      await new Promise(r => setTimeout(r, 400 * 2 ** i + Math.random() * 300));
+    }
+  }
+}
+
 async function blobToCanvas(blob) {
   const url = URL.createObjectURL(blob);
   try { return firstFrame(await loadImage(url)); } finally { URL.revokeObjectURL(url); }
@@ -85,9 +95,9 @@ export class TextureStore extends EventTarget {
       ...this.manifest.item.map(n => `item/${n}`),
     ];
     let done = 0;
-    await parallel(keys, 48, async key => {
+    await parallel(keys, 16, async key => {
       try {
-        const img = await loadImage(new URL(`pack/${key}.png`, ASSET_ROOT));
+        const img = await loadImageRetry(new URL(`pack/${key}.png`, ASSET_ROOT));
         this.base.set(key, firstFrame(img));
       } catch { /* ignore */ }
       if (++done % 40 === 0) onProgress(done / keys.length * 0.9, 'Texturen');
@@ -106,8 +116,8 @@ export class TextureStore extends EventTarget {
       const res = await fetch(new URL('manifest.json', ASSET_ROOT));
       if (res.ok) this.manifest = await res.json();
     } catch { /* no base pack */ }
-    await parallel(keys.filter(k => !this.base.has(k)), 16, async key => {
-      try { this.base.set(key, firstFrame(await loadImage(new URL(`pack/${key}.png`, ASSET_ROOT)))); } catch { /* ignore */ }
+    await parallel(keys.filter(k => !this.base.has(k)), 12, async key => {
+      try { this.base.set(key, firstFrame(await loadImageRetry(new URL(`pack/${key}.png`, ASSET_ROOT)))); } catch { /* ignore */ }
     });
     this.version++;
   }
