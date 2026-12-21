@@ -1,0 +1,8 @@
+# The texture pack zip itself is not committed; the extracted textures in assets/pack/
+# are, so the GitHub Pages site works without a local build step.
+*.zip
+
+node_modules/
+.DS_Store
+Thumbs.db
+.claude/

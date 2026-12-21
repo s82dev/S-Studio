@@ -1,11 +1,11 @@
 // Legal page: imprint, privacy policy and terms of service, switched by #hash.
 import { $, el, LOGO_SVG } from '../core/ui.js';
 import { pick, langSelect } from '../core/i18n.js';
-import { SECTIONS, NOTICE, OPERATOR } from './texts.js';
+import { SECTIONS, NOTICE, READY } from './texts.js';
 
 $('#logo').innerHTML = LOGO_SVG;
 $('#lang').append(langSelect());
-if (Object.values(OPERATOR).some(v => String(v).includes('['))) {
+if (!READY) {
   $('#notice').hidden = false;
   $('#notice').textContent = pick(NOTICE);
 }

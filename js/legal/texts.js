@@ -2,18 +2,26 @@
 //
 // ⚠ TEMPLATE – not legal advice. Fill in every [PLACEHOLDER] and have the texts checked
 // before publishing S-Studio. Values in OPERATOR are inserted into all languages.
+// Leave a value empty ('') until it is ready – the page then shows "follows later" instead.
 export const OPERATOR = {
-  name: '[DEIN VOLLSTÄNDIGER NAME]',
-  street: '[STRASSE UND HAUSNUMMER]',
-  city: '[PLZ ORT]',
-  country: 'Deutschland',
-  email: '[E-MAIL-ADRESSE]',
-  host: '[HOSTER, z. B. GitHub Pages – GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA]',
+  name: '',
+  street: '',
+  city: '',
+  country: '',
+  email: '',
+  host: '',
   updated: '21.12.2026',
 };
+export const READY = Boolean(OPERATOR.name && OPERATOR.email);
 
-const O = OPERATOR;
-const addr = `${O.name}<br>${O.street}<br>${O.city}<br>${O.country}`;
+const LATER = { de: '<i>Angaben folgen später</i>', en: '<i>Details will be added later</i>' };
+// one object per language with the operator details or the "later" note
+const OP = l => {
+  const v = k => OPERATOR[k] || LATER[l];
+  return { ...OPERATOR, name: v('name'), email: v('email'), host: v('host'), updated: OPERATOR.updated,
+    addr: READY ? [OPERATOR.name, OPERATOR.street, OPERATOR.city, OPERATOR.country].filter(Boolean).join('<br>') : LATER[l] };
+};
+const D = OP('de'), E = OP('en');
 
 export const SECTIONS = [
   {
@@ -22,22 +30,22 @@ export const SECTIONS = [
     html: {
       de: `
 <h2>Angaben gemäß § 5 DDG</h2>
-<p>${addr}</p>
+<p>${D.addr}</p>
 <h3>Kontakt</h3>
-<p>E-Mail: ${O.email}</p>
+<p>E-Mail: ${D.email}</p>
 <h3>Verantwortlich für den Inhalt</h3>
-<p>${O.name}, Anschrift wie oben.</p>
+<p>${D.name}, Anschrift wie oben.</p>
 <h3>Haftung für Links</h3>
 <p>S-Studio enthält Links zu externen Websites. Auf deren Inhalte habe ich keinen Einfluss; für sie ist stets der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entferne ich solche Links umgehend.</p>
 <h3>Marken</h3>
 <p>Minecraft ist eine Marke von Mojang Synergies AB / Microsoft. S-Studio ist kein offizielles Minecraft-Produkt und nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</p>`,
       en: `
 <h2>Information pursuant to § 5 DDG (German Digital Services Act)</h2>
-<p>${addr}</p>
+<p>${E.addr}</p>
 <h3>Contact</h3>
-<p>Email: ${O.email}</p>
+<p>Email: ${E.email}</p>
 <h3>Responsible for content</h3>
-<p>${O.name}, address as above.</p>
+<p>${E.name}, address as above.</p>
 <h3>Liability for links</h3>
 <p>S-Studio contains links to external websites. I have no influence on their content; the respective provider is always responsible for it. Links will be removed promptly once a legal violation becomes known.</p>
 <h3>Trademarks</h3>
@@ -50,9 +58,9 @@ export const SECTIONS = [
     html: {
       de: `
 <h2>Datenschutzerklärung</h2>
-<p class="muted">Stand: ${O.updated}</p>
+<p class="muted">Stand: ${D.updated}</p>
 <h3>1. Verantwortlicher</h3>
-<p>${addr}<br>E-Mail: ${O.email}</p>
+<p>${D.addr}<br>E-Mail: ${D.email}</p>
 <h3>2. Kurz gesagt</h3>
 <p>S-Studio läuft vollständig in deinem Browser. Es gibt kein Benutzerkonto, keine Analyse- oder Tracking-Werkzeuge und keine Werbung. Was du erstellst, wird nicht an mich übertragen.</p>
 <h3>3. Cookies und lokale Speicherung</h3>
@@ -63,7 +71,7 @@ export const SECTIONS = [
 </ul>
 <p>Diese Speicherung ist für den von dir gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); eine Einwilligung ist dafür nicht nötig. Die Daten verlassen dein Gerät nicht. Du kannst sie jederzeit in den Browser-Einstellungen („Websitedaten löschen“) oder in der App über die Löschen-Schaltflächen entfernen.</p>
 <h3>4. Hosting</h3>
-<p>Die Website wird gehostet bei: ${O.host}. Beim Aufruf verarbeitet der Hoster technisch notwendige Daten (IP-Adresse, Datum und Uhrzeit, aufgerufene Datei, Browser-Kennung) in Server-Logfiles, um die Seite auszuliefern und abzusichern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren, funktionierenden Angebot). Bei einem Hoster außerhalb der EU kann eine Übermittlung in ein Drittland stattfinden; siehe dessen Datenschutzhinweise.</p>
+<p>Die Website wird gehostet bei: ${D.host}. Beim Aufruf verarbeitet der Hoster technisch notwendige Daten (IP-Adresse, Datum und Uhrzeit, aufgerufene Datei, Browser-Kennung) in Server-Logfiles, um die Seite auszuliefern und abzusichern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren, funktionierenden Angebot). Bei einem Hoster außerhalb der EU kann eine Übermittlung in ein Drittland stattfinden; siehe dessen Datenschutzhinweise.</p>
 <h3>5. Externe Bibliotheken (jsDelivr)</h3>
 <p>Für die 3D-Ansicht (Three.js) und den OGG-Export (wasm-media-encoders) lädt S-Studio Programmbibliotheken vom Content Delivery Network <b>jsDelivr</b> (cdn.jsdelivr.net). Dabei wird deine IP-Adresse an jsDelivr übertragen, damit die Dateien ausgeliefert werden können. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer schnellen, zuverlässigen Bereitstellung). Weitere Informationen findest du in der Datenschutzerklärung von jsDelivr.</p>
 <h3>6. Zwischenablage und Downloads</h3>
@@ -72,9 +80,9 @@ export const SECTIONS = [
 <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen nach Art. 6 Abs. 1 lit. f (Art. 21). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Da ich selbst keine personenbezogenen Daten von dir speichere, betreffen diese Rechte vor allem die Daten bei Hoster und CDN.</p>`,
       en: `
 <h2>Privacy policy</h2>
-<p class="muted">Last updated: ${O.updated}</p>
+<p class="muted">Last updated: ${E.updated}</p>
 <h3>1. Controller</h3>
-<p>${addr}<br>Email: ${O.email}</p>
+<p>${E.addr}<br>Email: ${E.email}</p>
 <h3>2. In short</h3>
 <p>S-Studio runs entirely in your browser. There is no user account, no analytics or tracking and no advertising. What you create is not sent to me.</p>
 <h3>3. Cookies and local storage</h3>
@@ -85,7 +93,7 @@ export const SECTIONS = [
 </ul>
 <p>This storage is strictly necessary for the service you request (§ 25 (2) no. 2 TDDDG), so no consent is required. The data never leaves your device. You can delete it at any time in your browser settings ("clear site data") or with the delete buttons in the app.</p>
 <h3>4. Hosting</h3>
-<p>This website is hosted by: ${O.host}. When you visit it, the host processes technically necessary data (IP address, date and time, requested file, user agent) in server log files to deliver and secure the site. Legal basis: Art. 6 (1) (f) GDPR (legitimate interest in a secure, working service). A host outside the EU may transfer data to a third country; see its privacy notice.</p>
+<p>This website is hosted by: ${E.host}. When you visit it, the host processes technically necessary data (IP address, date and time, requested file, user agent) in server log files to deliver and secure the site. Legal basis: Art. 6 (1) (f) GDPR (legitimate interest in a secure, working service). A host outside the EU may transfer data to a third country; see its privacy notice.</p>
 <h3>5. External libraries (jsDelivr)</h3>
 <p>For the 3D view (Three.js) and OGG export (wasm-media-encoders), S-Studio loads libraries from the content delivery network <b>jsDelivr</b> (cdn.jsdelivr.net). Your IP address is transmitted to jsDelivr so the files can be delivered. Legal basis: Art. 6 (1) (f) GDPR (legitimate interest in fast, reliable delivery). See jsDelivr's privacy policy for details.</p>
 <h3>6. Clipboard and downloads</h3>
@@ -100,9 +108,9 @@ export const SECTIONS = [
     html: {
       de: `
 <h2>Nutzungsbedingungen</h2>
-<p class="muted">Stand: ${O.updated}</p>
+<p class="muted">Stand: ${D.updated}</p>
 <h3>1. Geltungsbereich</h3>
-<p>Diese Bedingungen gelten für die Nutzung der Web-App S-Studio (im Folgenden „Dienst“), angeboten von ${O.name}. Mit der Nutzung des Dienstes erklärst du dich mit ihnen einverstanden.</p>
+<p>Diese Bedingungen gelten für die Nutzung der Web-App S-Studio (im Folgenden „Dienst“), angeboten von ${D.name}. Mit der Nutzung des Dienstes erklärst du dich mit ihnen einverstanden.</p>
 <h3>2. Leistung</h3>
 <p>S-Studio ist ein kostenloses Werkzeug zum Erstellen von Inhalten für Minecraft: Java Edition (Modelle, Texturen, Items, Mobs, Effekte, Musik, Sounds, Texte sowie Datapacks und Resourcepacks). Es besteht kein Anspruch auf eine bestimmte Verfügbarkeit oder Funktion; der Dienst kann jederzeit geändert oder eingestellt werden.</p>
 <h3>3. Deine Inhalte</h3>
@@ -121,9 +129,9 @@ export const SECTIONS = [
 <p>Es gilt das Recht der Bundesrepublik Deutschland. Zwingende Verbraucherschutzvorschriften deines Wohnsitzstaates bleiben unberührt. Sollte eine Bestimmung unwirksam sein, bleibt der Rest wirksam.</p>`,
       en: `
 <h2>Terms of Service</h2>
-<p class="muted">Last updated: ${O.updated}</p>
+<p class="muted">Last updated: ${E.updated}</p>
 <h3>1. Scope</h3>
-<p>These terms apply to the use of the web app S-Studio (the "Service"), provided by ${O.name}. By using the Service you agree to them.</p>
+<p>These terms apply to the use of the web app S-Studio (the "Service"), provided by ${E.name}. By using the Service you agree to them.</p>
 <h3>2. The Service</h3>
 <p>S-Studio is a free tool for creating content for Minecraft: Java Edition (models, textures, items, mobs, effects, music, sounds, text, data packs and resource packs). There is no entitlement to any particular availability or feature; the Service may be changed or discontinued at any time.</p>
 <h3>3. Your content</h3>
@@ -145,6 +153,6 @@ export const SECTIONS = [
 ];
 
 export const NOTICE = {
-  de: 'Vorlage: Platzhalter in eckigen Klammern ausfüllen (js/legal/texts.js) und die Texte vor der Veröffentlichung prüfen lassen. Keine Rechtsberatung.',
-  en: 'Template: fill in the placeholders in square brackets (js/legal/texts.js) and have the texts checked before publishing. Not legal advice.',
+  de: 'Impressum und Kontaktangaben werden später ergänzt.',
+  en: 'Imprint and contact details will be added later.',
 };

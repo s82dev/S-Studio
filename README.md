@@ -19,6 +19,10 @@ Browser-Werkzeuge für Minecraft Java Edition: Modelle aus **Display-Entities** 
 
 Eigene Texturen aus dem Texture Studio erscheinen sofort im 3D Studio (auch in einem anderen Tab).
 
+## Online
+
+Die Seite wird bei jedem Push auf `main` automatisch über GitHub Pages veröffentlicht (`.github/workflows/pages.yml`): https://s82dev.github.io/S-Studio/
+
 ## Schnellstart
 
 Voraussetzung: [Python 3](https://www.python.org/) zum Entpacken der Texturen und [Node.js](https://nodejs.org/) **oder** Python als lokaler Server.
@@ -113,6 +117,6 @@ tools/check_blocks.js   Block-Registry prüfen (node tools/check_blocks.js [kate
 
 ## Rechtliches
 
-Vor einer Veröffentlichung: In `js/legal/texts.js` alle Platzhalter in `OPERATOR` (Name, Anschrift, E-Mail, Hoster) ausfüllen und die Texte prüfen lassen – sie sind eine Vorlage, keine Rechtsberatung. Solange Platzhalter drin sind, zeigt `legal.html` einen Hinweis.
+Impressum und Kontaktangaben folgen später: Sobald sie feststehen, in `js/legal/texts.js` die Felder in `OPERATOR` (Name, Anschrift, E-Mail, Hoster) ausfüllen. Bis dahin zeigt `legal.html` „Angaben folgen später“. Die Texte sind eine Vorlage, keine Rechtsberatung.
 
-Minecraft-Texturen gehören Mojang/Microsoft und sind deshalb **nicht** im Repository (`assets/pack/` steht in `.gitignore`); jeder Nutzer baut sie lokal aus seinem eigenen Resourcepack. S-Studio ist kein offizielles Minecraft-Produkt und nicht mit Mojang oder Microsoft verbunden.
+Die Texturen in `assets/pack/` wurden aus einem Resourcepack erzeugt und liegen im Repository, damit die GitHub-Pages-Seite ohne Build-Schritt funktioniert. Die Rechte daran liegen bei Mojang/Microsoft bzw. beim Autor des Packs. S-Studio ist kein offizielles Minecraft-Produkt und nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.
