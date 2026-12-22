@@ -140,6 +140,17 @@ function setTool(id) {
   painter.tool = id;
   $$('.tool[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === id));
 }
+const tileBtn = el('button.tool', { title: 'Kachelmodus (K): Textur 3×3 nebeneinander – über den Rand malen, Übergänge sehen', html: `${icon('layers')}<kbd>K</kbd>`, onclick: () => toggleTile() });
+const offsetBtn = el('button.tool', { title: 'Um halbe Größe verschieben (O): die Ränder treffen sich in der Mitte – dort die Naht übermalen, dann nochmal drücken', html: `${icon('move')}<kbd>O</kbd>`, onclick: () => { painter.offsetHalf(); toast('Verschoben – Naht in der Mitte übermalen, dann nochmal O'); } });
+const seamBtn = el('button.tool', { title: 'Nahtlos machen: Ränder automatisch an die Gegenseite angleichen', html: icon('sparkles'), onclick: () => { painter.makeSeamless(); toast('Ränder angeglichen – im Kachelmodus prüfen'); } });
+rail.append(el('hr'), tileBtn, offsetBtn, seamBtn);
+function toggleTile() {
+  painter.tile = !painter.tile;
+  tileBtn.classList.toggle('on', painter.tile);
+  painter.fit();
+  if (painter.tile) $('#preview-seg [data-shape="tile"]')?.click();
+}
+
 function toggleMirror() { painter.mirror = !painter.mirror; mirrorBtn.classList.toggle('on', painter.mirror); painter.render(); }
 function setBrush(n) { painter.brush = n; sizeLabel.textContent = `${n}px`; painter.render(); }
 setTool('pencil');
@@ -323,6 +334,8 @@ window.addEventListener('keydown', e => {
   const t = TOOLS.find(t => t.key === k);
   if (t) { setTool(t.id); return; }
   if (k === 'm') toggleMirror();
+  if (k === 'k') toggleTile();
+  if (k === 'o') offsetBtn.click();
   if (k === '#') gridBtn.click();
   if (k === '+' || k === '=') painter.zoomBy(1.25);
   if (k === '-') painter.zoomBy(0.8);

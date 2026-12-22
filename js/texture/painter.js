@@ -19,6 +19,7 @@ export class Painter extends EventTarget {
     this.color = [255, 122, 26, 255];
     this.brush = 1;
     this.mirror = false;
+    this.tile = false;     // tiling mode: 3×3 view, painting wraps around the edges
     this.showGrid = true;
     this.zoom = 16;
     this.pan = { x: 0, y: 0 };
@@ -68,9 +69,11 @@ export class Painter extends EventTarget {
   undo() { if (!this.history.length) return; this.redoStack.push(this.data.slice()); this.data = this.history.pop(); this.changed(); }
   redo() { if (!this.redoStack.length) return; this.history.push(this.data.slice()); this.data = this.redoStack.pop(); this.changed(); }
 
-  get(x, y) { const i = (y * this.w + x) * 4; return [this.data[i], this.data[i + 1], this.data[i + 2], this.data[i + 3]]; }
+  wrapXY(x, y) { return [((x % this.w) + this.w) % this.w, ((y % this.h) + this.h) % this.h]; }
+  get(x, y) { if (this.tile) [x, y] = this.wrapXY(x, y); const i = (y * this.w + x) * 4; return [this.data[i], this.data[i + 1], this.data[i + 2], this.data[i + 3]]; }
   set(x, y, c, buf = this.data) {
-    if (x < 0 || y < 0 || x >= this.w || y >= this.h) return;
+    if (this.tile) [x, y] = this.wrapXY(x, y);
+    else if (x < 0 || y < 0 || x >= this.w || y >= this.h) return;
     const i = (y * this.w + x) * 4;
     buf[i] = c[0]; buf[i + 1] = c[1]; buf[i + 2] = c[2]; buf[i + 3] = c[3];
   }
@@ -111,6 +114,7 @@ export class Painter extends EventTarget {
   }
 
   fill(x, y, c, global) {
+    if (this.tile) [x, y] = this.wrapXY(x, y);
     const target = this.get(x, y);
     const same = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && a[3] === b[3];
     if (same(target, c)) return;
@@ -121,7 +125,8 @@ export class Painter extends EventTarget {
     const stack = [[x, y]];
     const seen = new Uint8Array(this.w * this.h);
     while (stack.length) {
-      const [px, py] = stack.pop();
+      let [px, py] = stack.pop();
+      if (this.tile) [px, py] = this.wrapXY(px, py);
       if (px < 0 || py < 0 || px >= this.w || py >= this.h || seen[py * this.w + px]) continue;
       seen[py * this.w + px] = 1;
       if (!same(this.get(px, py), target)) continue;
@@ -142,12 +147,44 @@ export class Painter extends EventTarget {
     return out;
   }
 
+  // ---------------------------------------------------------------- seamless helpers
+  /** Shifts the image by half its size (wrapping), so the edges meet in the middle. */
+  offsetHalf() {
+    this.snapshot();
+    const { w, h } = this, src = this.data.slice();
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const si = (((y + h / 2) % h) * w + ((x + w / 2) % w)) * 4, di = (y * w + x) * 4;
+      for (let k = 0; k < 4; k++) this.data[di + k] = src[si + k];
+    }
+    this.changed();
+  }
+
+  /**
+   * Makes the texture tile: near the edges each pixel fades into the copy shifted by half,
+   * whose opposite edges were neighbours in the original – so the seam disappears (band = share of the size).
+   */
+  makeSeamless(band = 0.25) {
+    this.snapshot();
+    const { w, h } = this, src = this.data.slice();
+    const bw = Math.max(1, Math.round(w * band)), bh = Math.max(1, Math.round(h * band));
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const dx = Math.min(x, w - 1 - x), dy = Math.min(y, h - 1 - y);
+      // edge pixel → fully the shifted copy, whose edges are neighbours in the original image
+      const t = Math.max(dx < bw ? 1 - dx / bw : 0, dy < bh ? 1 - dy / bh : 0);
+      if (t <= 0) continue;
+      const si = (((y + h / 2) % h) * w + ((x + w / 2) % w)) * 4, di = (y * w + x) * 4;
+      for (let k = 0; k < 4; k++) this.data[di + k] = Math.round(src[di + k] * (1 - t) + src[si + k] * t);
+    }
+    this.changed();
+  }
+
   // ---------------------------------------------------------------- input
   toPixel(e) {
     const r = this.canvas.getBoundingClientRect();
     const x = Math.floor((e.clientX - r.left - this.pan.x) / this.zoom);
     const y = Math.floor((e.clientY - r.top - this.pan.y) / this.zoom);
-    return { x, y, inside: x >= 0 && y >= 0 && x < this.w && y < this.h };
+    const n = this.tile ? 1 : 0; // tiling: the neighbouring copies are paintable too
+    return { x, y, inside: x >= -n * this.w && y >= -n * this.h && x < (1 + n) * this.w && y < (1 + n) * this.h };
   }
 
   bind() {
@@ -246,7 +283,8 @@ export class Painter extends EventTarget {
 
   fit() {
     const W = this.wrap.clientWidth || 600, H = (this.wrap.clientHeight || 600) - 40;
-    this.zoom = Math.max(1, Math.floor(Math.min(W / this.w, H / this.h) * 0.85));
+    const k = this.tile ? 3 : 1;
+    this.zoom = Math.max(1, Math.floor(Math.min(W / (this.w * k), H / (this.h * k)) * 0.85));
     this.pan.x = Math.round((W - this.w * this.zoom) / 2);
     this.pan.y = Math.round((H - this.h * this.zoom) / 2);
     this.render();
@@ -287,6 +325,16 @@ export class Painter extends EventTarget {
       this._img = document.createElement('canvas'); this._img.width = w; this._img.height = h;
     }
     this._img.getContext('2d').putImageData(new ImageData(buf, w, h), 0, 0);
+    if (this.tile) {
+      // 8 neighbouring copies, slightly darker, so seams between blocks are easy to spot
+      for (let ty = -1; ty <= 1; ty++) for (let tx = -1; tx <= 1; tx++) {
+        if (!tx && !ty) continue;
+        const ox = pan.x + tx * w * z, oy = pan.y + ty * h * z;
+        ctx.fillStyle = '#2a2c33'; ctx.fillRect(ox, oy, w * z, h * z);
+        ctx.drawImage(this._img, ox, oy, w * z, h * z);
+        ctx.fillStyle = 'rgba(10,11,14,0.28)'; ctx.fillRect(ox, oy, w * z, h * z);
+      }
+    }
     ctx.drawImage(this._img, pan.x, pan.y, w * z, h * z);
 
     // pixel grid
@@ -321,6 +369,14 @@ export class Painter extends EventTarget {
       ctx.strokeStyle = '#fff';
       ctx.lineWidth = 1.5;
       ctx.strokeRect(pan.x + (this.hover.x - (size > 1 ? o : 0)) * z, pan.y + (this.hover.y - (size > 1 ? o : 0)) * z, size * z, size * z);
+      if (this.tile) {
+        // where the pixel really lands inside the texture
+        const [hx, hy] = this.wrapXY(this.hover.x, this.hover.y);
+        if (hx !== this.hover.x || hy !== this.hover.y) {
+          ctx.strokeStyle = 'rgba(255,122,26,.9)';
+          ctx.strokeRect(pan.x + (hx - (size > 1 ? o : 0)) * z, pan.y + (hy - (size > 1 ? o : 0)) * z, size * z, size * z);
+        }
+      }
     }
   }
 
