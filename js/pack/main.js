@@ -329,6 +329,7 @@ function renderSelection() {
       el('div.sel-compare', {},
         el('figure', {}, big(textures.getBase(k)), el('figcaption', { text: 'Vanilla' })),
         el('figure', {}, big(current(k)), el('figcaption', { text: changed ? 'Im Pack' : 'Unverändert' }))),
+      resolutionRow([k]),
       el('div.sel-actions', {},
         el('button.btn.primary.wide', { html: `${icon('brush')}Im Texture Studio malen`, onclick: () => editInStudio(k) }),
         el('button.btn.sm', { html: `${icon('upload')}PNG ersetzen`, onclick: () => replaceWithPng(k) }),
@@ -344,9 +345,42 @@ function renderSelection() {
     el('div.sel-title', {}, el('span', { text: `${keys.length} Texturen gewählt` })),
     strip,
     el('div.hint', { text: `${inPack} davon schon im Pack. Effekte unten wirken auf alle gewählten.` }),
+    resolutionRow(keys),
     el('div.sel-actions', {},
       el('button.btn.sm', { html: `${icon('copy')}Unverändert ins Pack`, title: 'Vanilla-Version ins Pack kopieren (z. B. als Startpunkt)', onclick: () => copyIntoPack(keys) }),
       el('button.btn.sm.danger', { html: `${icon('undo')}Zurücksetzen`, disabled: !inPack, onclick: () => resetKeys(keys) })));
+}
+
+// ------------------------------------------------------------------ resolution (16 → 32/64/128 …)
+const RESOLUTIONS = [16, 32, 64, 128];
+
+/** Buttons that scale the chosen textures to another resolution (pixel-sharp). */
+function resolutionRow(keys) {
+  const sizes = new Set(keys.map(k => current(k)?.width).filter(Boolean));
+  const now = sizes.size === 1 ? [...sizes][0] : null;
+  return el('div.res-row', {},
+    el('span', { text: 'Auflösung', title: 'Größere Texturen erlauben feinere Details (HD-Pack). Vanilla ist 16 × 16.' }),
+    el('div.seg', {}, RESOLUTIONS.map(s => el('button', {
+      text: `${s}`, title: `${s} × ${s} Pixel`, class: now === s ? 'on' : '',
+      onclick: () => resizeKeys(keys, s),
+    }))),
+    el('span.muted', { text: now ? `${now} × ${now}` : 'gemischt' }));
+}
+
+async function resizeKeys(keys, size) {
+  const entries = [];
+  for (const k of keys) {
+    const src = current(k);
+    if (!src || (src.width === size && src.height === size)) continue;
+    // nearest neighbour: every old pixel becomes a crisp block, so the look stays the same
+    entries.push([k, createCanvas(size, size, ctx => { ctx.imageSmoothingEnabled = false; ctx.drawImage(src, 0, 0, size, size); })]);
+  }
+  if (!entries.length) { toast(`Schon ${size} × ${size}`); return; }
+  await textures.setPackTextures(pack.id, entries);
+  refreshTiles(entries.map(e => e[0]));
+  renderSelection();
+  renderFxPreview();
+  toast(`${entries.length} Textur${entries.length > 1 ? 'en' : ''} auf ${size} × ${size} gesetzt – jetzt kannst du feinere Details malen`);
 }
 
 async function copyIntoPack(keys) {

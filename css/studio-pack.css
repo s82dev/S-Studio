@@ -104,3 +104,7 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-col
 .icon-choices button { padding: 6px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
 .icon-choices button:hover { border-color: var(--accent); }
 .icon-choices canvas { width: 48px; height: 48px; image-rendering: pixelated; display: block; margin: 0 auto; }
+
+/* resolution buttons in the selection panel */
+.res-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.res-row .seg button { padding: 0 9px; }

@@ -80,10 +80,31 @@ function updateTitle() {
   $('#tex-kind').textContent = kind;
   $('#tex-name').textContent = rest.join('/');
   $('#hud-size').textContent = `${painter.w}×${painter.h}`;
+  renderResSelect();
   $('#btn-delete').disabled = !target.has(current.key);
   $('#btn-reset').disabled = !target.original(current.key);
   document.title = `${rest.join('/')} · Texture Studio`;
 }
+
+// resolution: 16 → 32/64/128 (nearest neighbour, so the look stays the same until you paint)
+function renderResSelect() {
+  const sel = $('#hud-res');
+  const sizes = [...new Set([16, 32, 64, 128, painter.w])].sort((a, b) => a - b);
+  sel.replaceChildren(...sizes.map(s => el('option', { value: s, text: `${s} × ${s}` })));
+  sel.value = painter.w === painter.h ? painter.w : '';
+}
+$('#hud-res').onchange = e => {
+  const s = +e.target.value;
+  if (!s || (s === painter.w && s === painter.h)) return;
+  const src = painter.toCanvas();
+  // loadCanvas starts a fresh undo history – undo across a size change is not possible
+  painter.loadCanvas(createCanvas(s, s, ctx => { ctx.imageSmoothingEnabled = false; ctx.drawImage(src, 0, 0, s, s); }));
+  painter.fit();
+  setDirty(true); updateTitle(); refreshPalette();
+  preview.update(painter.toCanvas());
+  toast(`Auflösung ${s} × ${s} – Speichern nicht vergessen`);
+};
+$('#hud-res').onkeydown = e => e.stopPropagation();
 
 async function save() {
   await target.save(current.key, painter.toCanvas());

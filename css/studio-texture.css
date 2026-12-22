@@ -67,3 +67,5 @@ input { user-select: text; }
 .tex-grid canvas { width: 40px; height: 40px; image-rendering: pixelated; }
 .tex-grid span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .new-grid { display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: center; }
+
+.hud-res { height: 26px; width: auto; padding: 0 6px; font: 11.5px var(--mono); background: rgba(26, 28, 33, .85); }
